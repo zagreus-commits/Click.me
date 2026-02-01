@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>click.me</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: linear-gradient(135deg, #ffe6f0, #e6f7ff);
+      font-family: 'Comic Sans MS', 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 350px;
+    }
+    h1 {
+      color: #ff5c8a;
+    }
+    p {
+      font-size: 16px;
+      color: #444;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    #yesBtn {
+      background-color: #ff5c8a;
+      color: white;
+    }
+    #noBtn {
+      background-color: #ccc;
+      color: #555;
+      position: absolute;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <h1>Hey Mel 🌸</h1>
+    <p>
+      Sooo… I was wondering 🤔  
+      <br><br>
+      Will you officially be my **best friend** again? 🫶  
+      <br>
+      (No pressure… but also yes pressure 😌)
+    </p>
+
+    <button id="yesBtn" onclick="sayYes()">YES 💖</button>
+    <button id="noBtn" onmouseover="runAway()">No 🙃</button>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const messages = [
+      "Are you sureee? 🥺",
+      "Wait wait, think again 😤",
+      "Mel pls 😭",
+      "This button is shy 🙈",
+      "Best friends only 😌",
+      "Nice try 😏"
+    ];
+
+    function runAway() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+    }
+
+    function sayYes() {
+  document.getElementById("card").innerHTML = `
+    <h1>YAYYY 🥹💖</h1>
+    <p>
+      This is now official ✨  
+      <br><br>
+      You are <strong>stuck with me forever</strong>,  
+      <br>
+      <strong>bhondu</strong> 😌💗  
+      <br><br>
+      Best friend contract successfully signed ✔️  
+      <br><br>
+      Thank you, Mel 🌷  
+      Wouldn’t want anyone else.
+    </p>
+      `;
+    }
+  </script>
+
+</body>
+</html>
